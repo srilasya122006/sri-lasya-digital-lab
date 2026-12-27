@@ -87,3 +87,10 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
  spark.animate([{transform:'translate(-50%,-50%)'},{transform:'translate(-50%,14px) rotate(95deg) scale(.1)',opacity:0}],{duration:360}).onfinish=()=>spark.remove()
  })
 }
+
+const dsLabUrl = 'https://srilasya122006.github.io/ds-lab/'
+const renderLibrary = subjects
+subjects = () => renderLibrary().replace("subject='ds';render()", "location.assign(dsLabUrl)")
+const renderDashboard = home
+home = () => renderDashboard().replace("subject='ds';go('subjects')", "location.assign(dsLabUrl)")
+if (active === 'home' || active === 'subjects') render()
